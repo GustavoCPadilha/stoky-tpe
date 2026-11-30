@@ -1,0 +1,21 @@
+digraph C { rankdir=TB; nodesep=0.6; ranksep=0.7;
+ node [fontname="Arial", fontsize=11, shape=box, style=filled, fillcolor="#f4f4f4"];
+ edge [fontname="Arial", fontsize=10, arrowhead=none];
+ ator [shape=none, image="ator.png", label="Dono do negócio", labelloc=b, imagepos=tc, height=1.2, width=1.3, fixedsize=true, style=""];
+ ":TelaAjuste" [label=<<u>:TelaAjuste</u>>];
+ "ator" -> ":TelaAjuste" [label="1: confirmar(qtdContada, motivo) →"];
+ ":MovimentacaoController" [label=<<u>:MovimentacaoController</u>>];
+ ":TelaAjuste" -> ":MovimentacaoController" [label="1.1: registrarAjuste(produtoId,\nqtdContada, motivo) →"];
+ ":EstoqueService" [label=<<u>:EstoqueService</u>>];
+ ":MovimentacaoController" -> ":EstoqueService" [label="1.1.1: registrarAjuste(dados, usuario) →"];
+ "u:Usuario" [label=<<u>u:Usuario</u>>];
+ ":EstoqueService" -> "u:Usuario" [label="1.1.1.1: ehDono() →"];
+ ":ProdutoRepository" [label=<<u>:ProdutoRepository</u>>];
+ ":EstoqueService" -> ":ProdutoRepository" [label="1.1.1.2: buscarPorId(produtoId) →\n1.1.1.5: salvar(p) →"];
+ "p:Produto" [label=<<u>p:Produto</u>>];
+ ":EstoqueService" -> "p:Produto" [label="1.1.1.3: ajustar(qtdContada) →\n1.1.1.7: estaComEstoqueBaixo() →"];
+ "aj:Ajuste" [label=<<u>aj:Ajuste</u>>];
+ ":EstoqueService" -> "aj:Ajuste" [label="1.1.1.4: «create» criar(p, anterior,\nqtdContada, motivo, usuario) →"];
+ ":MovimentacaoRepository" [label=<<u>:MovimentacaoRepository</u>>];
+ ":EstoqueService" -> ":MovimentacaoRepository" [label="1.1.1.6: salvar(aj) →"];
+}

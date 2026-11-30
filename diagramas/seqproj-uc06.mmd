@@ -1,0 +1,30 @@
+sequenceDiagram
+actor D as Dono do negócio
+participant T as :TelaAjuste
+participant C as :MovimentacaoController
+participant E as :EstoqueService
+participant U as u:Usuario
+participant PR as :ProdutoRepository
+participant P as p:Produto
+participant MR as :MovimentacaoRepository
+D->>T: confirma quantidade contada e motivo
+T->>C: registrarAjuste(produtoId, qtdContada, motivo)
+C->>E: registrarAjuste(dados, usuarioLogado)
+E->>U: ehDono()
+U-->>E: true
+Note over U,PR: se false, acesso negado (RN06, RNF03)
+E->>PR: buscarPorId(produtoId)
+PR-->>E: p
+E->>P: ajustar(qtdContada)
+Note right of P: valida qtdContada >= 0<br/>e motivo informado
+P-->>E: quantidadeAnterior, diferenca
+create participant AJ as aj:Ajuste
+E->>AJ: criar(p, anterior, qtdContada, motivo, usuario)
+Note over E,MR: mesma transação (RNF04)
+E->>PR: salvar(p)
+E->>MR: salvar(aj)
+E->>P: estaComEstoqueBaixo()
+P-->>E: true / false
+E-->>C: resultado(diferenca, saldoApos, alerta)
+C-->>T: confirmação
+T-->>D: mostra diferença e novo saldo

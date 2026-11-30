@@ -1,0 +1,27 @@
+digraph UC {
+  rankdir=LR; splines=true; nodesep=0.35; ranksep=1.2;
+  node [fontname="Arial", fontsize=12]; edge [fontname="Arial", fontsize=10, arrowhead=none];
+  atend [shape=none, image="ator.png", label="Atendente", labelloc=b, imagepos=tc, height=1.3, width=0.9, fixedsize=true];
+  dono  [shape=none, image="ator.png", label="Dono do negócio", labelloc=b, imagepos=tc, height=1.3, width=1.2, fixedsize=true];
+  subgraph cluster_s {
+    label="Stoky — Controle de Estoque para Microempreendedores"; fontname="Arial Bold"; fontsize=14; style=solid; margin=20;
+    node [shape=ellipse, style=filled, fillcolor="#f4f4f4", width=2.6];
+    uc01 [label="UC01\nCadastrar produto"];
+    uc02 [label="UC02\nRegistrar entrada\nde mercadoria\n─────────\nponto de extensão:\nproduto não cadastrado"];
+    uc03 [label="UC03\nRegistrar saída\nde produto"];
+    uc04 [label="UC04\nConsultar estoque"];
+    uc05 [label="UC05\nConsultar histórico\nde movimentações"];
+    uc06 [label="UC06\nAjustar quantidade\nem estoque"];
+    uc07 [label="UC07\nManter produto\n(editar e inativar)"];
+    uc08 [label="UC08\nVisualizar painel\ndo estoque"];
+    uc09 [label="UC09\nVerificar estoque\nmínimo"];
+    uc10 [label="UC10\nGerenciar\natendentes"];
+  }
+  atend -> uc03; atend -> uc04;
+  dono -> uc01; dono -> uc02; dono -> uc03; dono -> uc04; dono -> uc05; dono -> uc06; dono -> uc07; dono -> uc08; dono -> uc10;
+  edge [style=dashed, arrowhead=vee];
+  uc02 -> uc09 [label="«include»"];
+  uc03 -> uc09 [label="«include»"];
+  uc06 -> uc09 [label="«include»"];
+  uc01 -> uc02 [label="«extend»\n[produto não cadastrado]", constraint=false];
+}

@@ -1,0 +1,11 @@
+sequenceDiagram
+actor D as Dono do negócio
+participant S as :Stoky
+D->>S: buscarProdutos(termo)
+S-->>D: produtos ativos com quantidade atual
+opt produto não cadastrado (extensão UC01)
+D->>S: cadastrarProduto(dadosProduto)
+S-->>D: produto cadastrado
+end
+D->>S: registrarEntrada(produtoId, quantidade, custoUnitario, observacao)
+S-->>D: entrada registrada e novo saldo

@@ -1,0 +1,7 @@
+sequenceDiagram
+actor A as Atendente
+participant S as :Stoky
+A->>S: buscarProdutos(termo)
+S-->>A: produtos ativos com quantidade atual
+A->>S: registrarSaida(produtoId, quantidade, motivo, saldoEsperado)
+S-->>A: saída registrada, novo saldo e alerta de estoque baixo (se houver)

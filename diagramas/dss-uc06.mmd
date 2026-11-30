@@ -1,0 +1,7 @@
+sequenceDiagram
+actor D as Dono do negócio
+participant S as :Stoky
+D->>S: buscarProdutos(termo)
+S-->>D: produtos ativos com quantidade atual
+D->>S: registrarAjuste(produtoId, quantidadeContada, motivo)
+S-->>D: ajuste registrado, diferença e novo saldo

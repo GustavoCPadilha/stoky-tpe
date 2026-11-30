@@ -1,0 +1,53 @@
+digraph A {
+ rankdir=TB; newrank=true; nodesep=0.45; ranksep=0.42; compound=true;
+ node [fontname="Arial", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f4f4f4", margin="0.15,0.06"];
+ edge [fontname="Arial", fontsize=10, arrowsize=0.7];
+ subgraph cluster_a { label="Atendente"; fontname="Arial Bold"; fontsize=13; style=solid; color="#555555"; margin=16;
+  i [shape=circle, style=filled, fillcolor=black, label="", width=0.22, fixedsize=true];
+  a1 [label="Pesquisar produto"];
+  a3 [label="Escolher produto"];
+  a5 [label="Informar quantidade\ne motivo"];
+  a7 [label="Conferir resumo"];
+  d3 [shape=diamond, style=filled, fillcolor="#ffffff", label="", width=0.35, height=0.35, fixedsize=true];
+  f2 [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.18, fixedsize=true];
+ }
+ subgraph cluster_b { label="Sistema Stoky"; fontname="Arial Bold"; fontsize=13; style=solid; color="#555555"; margin=16;
+  s1 [label="Listar produtos ativos\ncom saldo"];
+  d1 [shape=diamond, style=filled, fillcolor="#ffffff", label="", width=0.35, height=0.35, fixedsize=true];
+  s2 [label="Informar produto\nnão encontrado"];
+  s4 [label="Mostrar saldo e pedir\nquantidade e motivo"];
+  s6 [label="Validar quantidade\ne saldo"];
+  d2 [shape=diamond, style=filled, fillcolor="#ffffff", label="", width=0.35, height=0.35, fixedsize=true];
+  s6b [label="Informar erro e\nsaldo disponível"];
+  s8 [label="Gravar saída e novo saldo\nna mesma transação"];
+  s9 [label="Verificar estoque mínimo\n(UC09)"];
+  d4 [shape=diamond, style=filled, fillcolor="#ffffff", label="", width=0.35, height=0.35, fixedsize=true];
+  s10 [label="Mostrar alerta\nde reposição"];
+  m1 [shape=diamond, style=filled, fillcolor="#ffffff", label="", width=0.35, height=0.35, fixedsize=true];
+  s11 [label="Mostrar saldo\natualizado"];
+  f1 [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.18, fixedsize=true];
+ }
+ i->a1;
+ a1->s1;
+ s1->d1;
+ d1->s2 [label="[não encontrado]"];
+ s2->a1 [constraint=false];
+ d1->a3 [xlabel="[encontrado]  "];
+ a3->s4;
+ s4->a5;
+ a5->s6;
+ s6->d2;
+ d2->s6b [label="[qtd <= 0 ou\nqtd > saldo]"];
+ s6b->a5 [constraint=false];
+ d2->a7 [label="[válido]"];
+ a7->d3;
+ d3->f2 [label="[cancelar]"];
+ d3->s8 [label="[confirmar]"];
+ s8->s9;
+ s9->d4;
+ d4->s10 [label="[saldo <= mínimo]"];
+ d4->m1 [label="[saldo > mínimo]"];
+ s10->m1;
+ m1->s11;
+ s11->f1;
+}

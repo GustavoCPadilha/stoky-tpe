@@ -1,0 +1,33 @@
+sequenceDiagram
+actor A as Atendente
+participant T as :TelaSaida
+participant C as :MovimentacaoController
+participant E as :EstoqueService
+participant PR as :ProdutoRepository
+participant P as p:Produto
+participant MR as :MovimentacaoRepository
+A->>T: confirma produto, quantidade e motivo
+T->>C: registrarSaida(produtoId, qtd, motivo, saldoEsperado)
+C->>E: registrarSaida(dados, usuarioLogado)
+E->>PR: buscarPorId(produtoId)
+PR-->>E: p
+E->>P: baixar(qtd, saldoEsperado)
+Note right of P: valida RN02, RN03, RN07<br/>e se o saldo não mudou
+alt dados válidos
+P-->>E: saldoApos
+create participant SD as s:Saida
+E->>SD: criar(p, qtd, motivo, usuario, saldoApos)
+Note over E,MR: mesma transação (RNF04)
+E->>PR: salvar(p)
+E->>MR: salvar(s)
+E->>P: estaComEstoqueBaixo()
+P-->>E: true / false
+E-->>C: resultado(saldoApos, alerta)
+C-->>T: confirmação
+T-->>A: mostra novo saldo e alerta
+else quantidade inválida ou maior que o saldo
+P-->>E: erro de regra
+E-->>C: erro de validação
+C-->>T: mensagem de erro
+T-->>A: mostra saldo disponível
+end

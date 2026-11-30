@@ -1,0 +1,19 @@
+digraph C { rankdir=TB; nodesep=0.6; ranksep=0.7;
+ node [fontname="Arial", fontsize=11, shape=box, style=filled, fillcolor="#f4f4f4"];
+ edge [fontname="Arial", fontsize=10, arrowhead=none];
+ ator [shape=none, image="ator.png", label="Atendente", labelloc=b, imagepos=tc, height=1.2, width=1.3, fixedsize=true, style=""];
+ ":TelaSaida" [label=<<u>:TelaSaida</u>>];
+ "ator" -> ":TelaSaida" [label="1: confirmar(produto, qtd, motivo) →"];
+ ":MovimentacaoController" [label=<<u>:MovimentacaoController</u>>];
+ ":TelaSaida" -> ":MovimentacaoController" [label="1.1: registrarSaida(produtoId, qtd,\nmotivo, saldoEsperado) →"];
+ ":EstoqueService" [label=<<u>:EstoqueService</u>>];
+ ":MovimentacaoController" -> ":EstoqueService" [label="1.1.1: registrarSaida(dados, usuario) →"];
+ ":ProdutoRepository" [label=<<u>:ProdutoRepository</u>>];
+ ":EstoqueService" -> ":ProdutoRepository" [label="1.1.1.1: buscarPorId(produtoId) →\n1.1.1.4: salvar(p) →"];
+ "p:Produto" [label=<<u>p:Produto</u>>];
+ ":EstoqueService" -> "p:Produto" [label="1.1.1.2: baixar(qtd, saldoEsperado) →\n1.1.1.6: estaComEstoqueBaixo() →"];
+ "s:Saida" [label=<<u>s:Saida</u>>];
+ ":EstoqueService" -> "s:Saida" [label="1.1.1.3: «create» criar(p, qtd,\nmotivo, usuario, saldoApos) →"];
+ ":MovimentacaoRepository" [label=<<u>:MovimentacaoRepository</u>>];
+ ":EstoqueService" -> ":MovimentacaoRepository" [label="1.1.1.5: salvar(s) →"];
+}

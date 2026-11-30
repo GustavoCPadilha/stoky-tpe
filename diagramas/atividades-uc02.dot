@@ -1,0 +1,49 @@
+digraph A {
+ rankdir=TB; newrank=true; nodesep=0.45; ranksep=0.42; compound=true;
+ node [fontname="Arial", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f4f4f4", margin="0.15,0.06"];
+ edge [fontname="Arial", fontsize=10, arrowsize=0.7];
+ subgraph cluster_a { label="Dono do negócio"; fontname="Arial Bold"; fontsize=13; style=solid; color="#555555"; margin=16;
+  i [shape=circle, style=filled, fillcolor=black, label="", width=0.22, fixedsize=true];
+  a1 [label="Pesquisar produto"];
+  a2 [label="Cadastrar produto\n(UC01 - extensão)"];
+  a3 [label="Escolher produto"];
+  a5 [label="Informar quantidade,\ncusto e observação"];
+  a7 [label="Conferir resumo"];
+  d3 [shape=diamond, style=filled, fillcolor="#ffffff", label="", width=0.35, height=0.35, fixedsize=true];
+  f2 [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.18, fixedsize=true];
+ }
+ subgraph cluster_b { label="Sistema Stoky"; fontname="Arial Bold"; fontsize=13; style=solid; color="#555555"; margin=16;
+  s1 [label="Listar produtos ativos\ncom saldo"];
+  d1 [shape=diamond, style=filled, fillcolor="#ffffff", label="", width=0.35, height=0.35, fixedsize=true];
+  m0 [shape=diamond, style=filled, fillcolor="#ffffff", label="", width=0.35, height=0.35, fixedsize=true];
+  s4 [label="Mostrar saldo e pedir\ndados da entrada"];
+  s6 [label="Validar quantidade"];
+  d2 [shape=diamond, style=filled, fillcolor="#ffffff", label="", width=0.35, height=0.35, fixedsize=true];
+  s6b [label="Pedir quantidade\nválida"];
+  s8 [label="Gravar entrada e novo saldo\nna mesma transação"];
+  s9 [label="Verificar estoque mínimo\n(UC09)"];
+  s11 [label="Mostrar saldo\natualizado"];
+  f1 [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.18, fixedsize=true];
+ }
+ i->a1;
+ a1->s1;
+ s1->d1;
+ d1->a2 [label="[não cadastrado]"];
+ d1->a3 [xlabel="[encontrado]  "];
+ a2->m0;
+ a3->m0;
+ m0->s4;
+ s4->a5;
+ a5->s6;
+ s6->d2;
+ d2->s6b [label="[qtd <= 0]"];
+ s6b->a5 [constraint=false];
+ d2->a7 [label="[qtd > 0]"];
+ a7->d3;
+ d3->f2 [label="[cancelar]"];
+ d3->s8 [label="[confirmar]"];
+ s8->s9;
+ s9->s11;
+ s11->f1;
+ {rank=same; a2; a3}
+}

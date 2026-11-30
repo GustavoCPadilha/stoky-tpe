@@ -1,0 +1,50 @@
+classDiagram
+direction LR
+class Negocio {
+  nome: Texto
+  segmento: Texto
+}
+class Usuario {
+  nome: Texto
+  email: Texto
+  perfil: DONO ou ATENDENTE
+  ativo: Booleano
+}
+class Categoria {
+  nome: Texto
+}
+class Produto {
+  codigo: Texto
+  nome: Texto
+  unidade: Texto
+  quantidadeAtual: Decimal
+  quantidadeMinima: Decimal
+  ativo: Booleano
+}
+class Movimentacao {
+  <<abstract>>
+  quantidade: Decimal
+  saldoApos: Decimal
+  dataHora: DataHora
+  observacao: Texto
+}
+class Entrada {
+  custoUnitario: Decimal [0..1]
+}
+class Saida {
+  motivo: VENDA ou RETIRADA
+}
+class Ajuste {
+  quantidadeAnterior: Decimal
+  quantidadeContada: Decimal
+  motivo: Texto
+}
+Negocio "1" -- "1..*" Usuario : possui
+Negocio "1" -- "0..*" Produto : controla
+Negocio "1" -- "0..*" Categoria : organiza
+Categoria "0..1" -- "0..*" Produto : agrupa
+Produto "1" -- "0..*" Movimentacao : tem histórico
+Usuario "1" -- "0..*" Movimentacao : registra
+Movimentacao <|-- Entrada
+Movimentacao <|-- Saida
+Movimentacao <|-- Ajuste

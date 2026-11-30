@@ -1,0 +1,32 @@
+sequenceDiagram
+actor D as Dono do negócio
+participant T as :TelaEntrada
+participant C as :MovimentacaoController
+participant E as :EstoqueService
+participant PR as :ProdutoRepository
+participant P as p:Produto
+participant MR as :MovimentacaoRepository
+D->>T: confirma produto, quantidade e custo
+T->>C: registrarEntrada(produtoId, qtd, custoUnitario, obs)
+C->>E: registrarEntrada(dados, usuarioLogado)
+E->>PR: buscarPorId(produtoId)
+PR-->>E: p
+E->>P: repor(qtd)
+Note right of P: valida RN02 e RN07
+alt dados válidos
+P-->>E: saldoApos
+create participant EN as en:Entrada
+E->>EN: criar(p, qtd, custoUnitario, usuario, saldoApos)
+Note over E,MR: mesma transação (RNF04)
+E->>PR: salvar(p)
+E->>MR: salvar(en)
+E->>P: estaComEstoqueBaixo()
+P-->>E: true / false
+E-->>C: resultado(saldoApos, alerta)
+C-->>T: confirmação
+T-->>D: mostra novo saldo
+else quantidade menor ou igual a zero
+P-->>E: erro de regra
+E-->>C: erro de validação
+C-->>T: mensagem de erro
+end
